@@ -69,7 +69,6 @@
     .then(function(d){
       if(!d||typeof d!=='object'){noEncontrado();return}
       var s=Math.max(0,Math.min(3,d.s|0));
-      if(d.b)document.getElementById('negocio').firstChild.textContent=d.b;
       var pasos=ESTADOS.map(function(nombre,i){
         var clase=i<s?'hecho':(i===s?'actual':'');
         var marca=i<s?'✓':(i+1);
