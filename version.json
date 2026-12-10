@@ -1,1 +1,1 @@
-{"code": 23, "name": "1.22", "url": "https://raw.githubusercontent.com/jjjosue001-create/minegocio-releases/main/MiNegocio_v1.22.apk", "notes": "En Venta, cada producto lleva su cantidad (- campo +) y su boton Agregar en la tarjeta; fuera el boton grande del final."}
+{"code": 24, "name": "1.23", "url": "https://raw.githubusercontent.com/jjjosue001-create/minegocio-releases/main/MiNegocio_v1.23.apk", "notes": "La revision de actualizacion ahora reintenta sola si la red o la cache tardan; el aviso llega sin cerrar la app."}
