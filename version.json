@@ -1,1 +1,1 @@
-{"code": 25, "name": "1.24", "url": "https://raw.githubusercontent.com/jjjosue001-create/minegocio-releases/main/MiNegocio_v1.24.apk", "notes": "En Venta, el campo Precio se autocompleta con el total segun los productos, cantidades y la moneda de Cobrado en."}
+{"code": 26, "name": "1.25", "url": "https://raw.githubusercontent.com/jjjosue001-create/minegocio-releases/main/MiNegocio_v1.25.apk", "notes": "Correccion de impresion Bluetooth: pide los permisos necesarios y ya no sale el error tecnico al imprimir."}
