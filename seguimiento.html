@@ -64,8 +64,18 @@
   }
   var t=new URLSearchParams(location.search).get('t');
   if(!t){noEncontrado();return}
+  function leerVip(){
+    return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=AIzaSyA0-Hx7iGDIe-iPIIAd51V98iSDAhlpB9k',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnSecureToken:true})})
+      .then(function(r){return r.json()})
+      .then(function(a){return fetch('https://aldea-glacial-default-rtdb.firebaseio.com/rooms/TRACK-'+encodeURIComponent(t)+'.json?auth='+encodeURIComponent(a.idToken))})
+      .then(function(r){if(!r.ok)return null;return r.json()}).catch(function(){return null});
+  }
   fetch('https://mi-negocio-9120b-default-rtdb.firebaseio.com/public/track/'+encodeURIComponent(t)+'.json')
-    .then(function(r){return r.json()})
+    .then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+    .then(function(d){return leerVip().then(function(v){
+      var a=(d&&typeof d==='object')?d:null,b=(v&&typeof v==='object'&&!v.error)?v:null;
+      if(a&&b)return (b.u||0)>=(a.u||0)?b:a;
+      return b||a;})})
     .then(function(d){
       if(!d||typeof d!=='object'){noEncontrado();return}
       var s=Math.max(0,Math.min(3,d.s|0));
